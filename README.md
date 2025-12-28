@@ -2,9 +2,13 @@
 
 **Master CSS Through Play** - An interactive, gamified learning experience for CSS concepts including Flexbox, CSS Grid, Positioning, and Transforms.
 
+![CSS Quest Banner](./screenshots/banner.png)
+
 ## 🎯 Overview
 
 CSS Quest is a browser-based educational game that teaches CSS through hands-on challenges. Write CSS code to solve puzzles and watch your solutions come to life in real-time. Perfect for beginners learning CSS fundamentals or developers looking to reinforce their skills.
+
+![Game Interface](./screenshots/game-interface.png)
 
 ## ✨ Features
 
@@ -16,6 +20,8 @@ CSS Quest is a browser-based educational game that teaches CSS through hands-on 
 - **Progress Tracking**: Your progress is saved locally
 - **Level Selector**: Jump between levels and categories
 - **Beautiful UI**: Modern dark theme with smooth animations
+
+![Features Overview](./screenshots/features.png)
 
 ## 🚀 Getting Started
 
@@ -40,12 +46,16 @@ cd cssquist
 
 ## 🎮 How to Play
 
+![How to Play](./screenshots/how-to-play.png)
+
 1. **Read the Challenge**: Each level presents a specific CSS task
 2. **Write CSS**: Type your CSS code in the editor (only allowed properties are accepted)
 3. **See Results**: Your code is applied in real-time to the preview
 4. **Match the Goal**: Make your result match the target preview
 5. **Complete the Level**: When your solution matches, you'll see a success message
 6. **Progress**: Move to the next level or explore other categories
+
+![Gameplay Example](./screenshots/gameplay-example.png)
 
 ### Controls
 
@@ -59,22 +69,26 @@ cd cssquist
 ## 📚 Learning Path
 
 ### Flexbox (6 levels)
+![Flexbox Level](./screenshots/flexbox-level.png)
 - Center elements
 - Align items
 - Control direction
 - Handle wrapping
 
 ### CSS Grid (6 levels)
+![Grid Level](./screenshots/grid-level.png)
 - Create grid layouts
 - Define columns and rows
 - Span elements
 - Responsive grids
 
 ### Positioning (2 levels)
+![Positioning Level](./screenshots/positioning-level.png)
 - Relative positioning
 - Absolute positioning
 
 ### Transforms (2 levels)
+![Transform Level](./screenshots/transform-level.png)
 - Rotate elements
 - Scale elements
 
@@ -85,6 +99,17 @@ cssquist/
 ├── index.html      # Main HTML structure
 ├── game.js         # Game logic, levels, validation
 ├── style.css       # Styling and theme
+├── screenshots/    # Screenshots and images
+│   ├── banner.png
+│   ├── game-interface.png
+│   ├── features.png
+│   ├── how-to-play.png
+│   ├── gameplay-example.png
+│   ├── flexbox-level.png
+│   ├── grid-level.png
+│   ├── positioning-level.png
+│   ├── transform-level.png
+│   └── success-modal.png
 └── README.md       # This file
 ```
 
@@ -161,11 +186,28 @@ To add a new level, add an object to the `LEVELS` array in `game.js`:
 - Level selector modal for jumping to any unlocked level
 - Category filtering in level selector
 
+![Level Selector](./screenshots/level-selector.png)
+![Success Modal](./screenshots/success-modal.png)
+
 ## 🐛 Known Limitations
 
 - CSS validation is based on computed styles, some edge cases may vary
 - Mobile experience is optimized but desktop recommended for best experience
 - Progress is stored locally (clears if browser data is cleared)
+
+## 📸 Screenshots
+
+To add screenshots to this README:
+
+1. Create a `screenshots/` directory in the project root
+2. Take screenshots of:
+   - The main game interface
+   - Different level types (Flexbox, Grid, etc.)
+   - Success modal
+   - Level selector
+   - Hint system in action
+3. Name them according to the references in this README
+4. Recommended format: PNG, 1920x1080 or similar aspect ratio
 
 ## 🤝 Contributing
 
@@ -175,6 +217,7 @@ Contributions are welcome! Areas for improvement:
 - Enhanced validation logic
 - Accessibility improvements
 - Performance optimizations
+- Screenshots and documentation
 
 ## 📄 License
 

@@ -1,0 +1,15 @@
+# Screenshots Directory
+
+Place your screenshots here:
+- banner.png - Main banner/hero image
+- game-interface.png - Full game interface view
+- features.png - Features overview
+- how-to-play.png - Gameplay instructions visual
+- gameplay-example.png - Example of solving a level
+- flexbox-level.png - Flexbox level example
+- grid-level.png - CSS Grid level example
+- positioning-level.png - Positioning level example
+- transform-level.png - Transform level example
+- level-selector.png - Level selector modal
+- success-modal.png - Success completion modal
+
