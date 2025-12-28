@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Quest - Master CSS Through Play</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Game Container -->
+    <div class="game-container">
+        <!-- Header with Progress -->
+        <header class="game-header">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <h1>CSS Quest</h1>
+            </div>
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span class="category-label" id="categoryLabel">Flexbox</span>
+                    <span class="level-counter" id="levelCounter">Level 1/5</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <nav class="game-nav">
+                <button class="nav-btn" id="levelSelectBtn" title="Select Level">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </button>
+                <button class="nav-btn" id="resetBtn" title="Reset Level">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Left Panel: Instructions + Editor -->
+            <section class="left-panel">
+                <div class="instructions-area">
+                    <div class="level-badge" id="levelBadge">LEVEL 1</div>
+                    <h2 class="level-title" id="levelTitle">Center the Frog</h2>
+                    <p class="level-description" id="levelDescription">
+                        Use Flexbox to center the frog in the pond. The pond is the container element.
+                    </p>
+                    <div class="allowed-properties" id="allowedProperties">
+                        <span class="allowed-label">Allowed:</span>
+                        <code>display</code>
+                        <code>justify-content</code>
+                        <code>align-items</code>
+                    </div>
+                </div>
+
+                <div class="editor-area">
+                    <div class="editor-header">
+                        <span class="file-name">.pond {</span>
+                        <div class="editor-actions">
+                            <button class="hint-btn" id="hintBtn" title="Get a hint">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                                <span class="hint-count" id="hintCount">2</span>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea 
+                        class="code-editor" 
+                        id="codeEditor" 
+                        spellcheck="false"
+                        placeholder="/* Type your CSS here */"
+                    ></textarea>
+                    <div class="editor-footer">}</div>
+                </div>
+
+                <div class="hint-display" id="hintDisplay">
+                    <div class="hint-content">
+                        <span class="hint-icon">💡</span>
+                        <p id="hintText"></p>
+                    </div>
+                    <button class="hint-close" id="hintClose">×</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="prevLevelBtn">← Previous</button>
+                    <button class="btn btn-primary" id="nextLevelBtn">Next Level →</button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Game Board -->
+            <section class="right-panel">
+                <!-- Target Preview (Goal) -->
+                <div class="preview-section target-section">
+                    <div class="preview-label">
+                        <span class="label-icon">🎯</span>
+                        Goal
+                    </div>
+                    <div class="preview-container">
+                        <div class="target-frame" id="targetFrame"></div>
+                    </div>
+                </div>
+
+                <!-- Player Preview (Current State) -->
+                <div class="preview-section player-section">
+                    <div class="preview-label">
+                        <span class="label-icon">🎮</span>
+                        Your Result
+                    </div>
+                    <div class="preview-container">
+                        <div class="player-frame" id="playerFrame"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Success Overlay -->
+        <div class="success-overlay" id="successOverlay">
+            <div class="success-modal">
+                <div class="success-icon">🎉</div>
+                <h2>Perfect!</h2>
+                <p class="success-message">You've mastered this challenge!</p>
+                <div class="success-code" id="successCode"></div>
+                <button class="btn btn-primary btn-large" id="continueBtn">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Level Select Modal -->
+        <div class="modal-overlay" id="levelSelectModal">
+            <div class="modal-content level-select-modal">
+                <div class="modal-header">
+                    <h2>Select Level</h2>
+                    <button class="modal-close" id="closeLevelSelect">×</button>
+                </div>
+                <div class="category-tabs" id="categoryTabs"></div>
+                <div class="level-grid" id="levelGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
