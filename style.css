@@ -298,6 +298,97 @@ body::before {
     border: 1px solid var(--border-subtle);
 }
 
+/* Property code with tooltip */
+.allowed-properties code.property-code {
+    position: relative;
+    cursor: help;
+    transition: all var(--transition-fast);
+}
+
+.allowed-properties code.property-code:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.allowed-properties code.property-code .prop-name {
+    position: relative;
+    z-index: 1;
+}
+
+/* Property usage tooltip */
+.property-tooltip {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    min-width: 280px;
+    max-width: 350px;
+    box-shadow: var(--shadow-lg), 0 0 20px rgba(0, 212, 170, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 1000;
+}
+
+/* Tooltip arrow */
+.property-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: var(--border-accent);
+}
+
+.property-tooltip::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 7px solid transparent;
+    border-top-color: var(--bg-elevated);
+    z-index: 1;
+}
+
+.property-code:hover .property-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+}
+
+.property-tooltip .tooltip-title {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-xs);
+}
+
+.property-tooltip pre {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--text-code);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    background: var(--bg-base);
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+}
+
 /* Editor Area */
 .editor-area {
     flex: 1;

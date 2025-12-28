@@ -30,6 +30,63 @@
  */
 
 // ============================================
+// CSS PROPERTY USAGE GUIDE
+// ============================================
+
+/**
+ * Usage examples for CSS properties shown on hover
+ * Maps property names to example syntax
+ */
+const CSS_PROPERTY_USAGE = {
+    // Flexbox
+    'display': 'display: flex;\ndisplay: grid;\ndisplay: block;',
+    'justify-content': 'justify-content: center;\njustify-content: flex-start;\njustify-content: flex-end;\njustify-content: space-between;\njustify-content: space-around;',
+    'align-items': 'align-items: center;\nalign-items: flex-start;\nalign-items: flex-end;\nalign-items: stretch;',
+    'align-content': 'align-content: center;\nalign-content: flex-start;\nalign-content: space-between;',
+    'flex-direction': 'flex-direction: row;\nflex-direction: column;\nflex-direction: row-reverse;\nflex-direction: column-reverse;',
+    'flex-wrap': 'flex-wrap: wrap;\nflex-wrap: nowrap;\nflex-wrap: wrap-reverse;',
+    'flex-grow': 'flex-grow: 1;\nflex-grow: 2;',
+    'flex-shrink': 'flex-shrink: 0;\nflex-shrink: 1;',
+    'flex-basis': 'flex-basis: auto;\nflex-basis: 100px;\nflex-basis: 50%;',
+    'gap': 'gap: 10px;\ngap: 1rem;\ngap: 10px 20px;',
+    
+    // CSS Grid
+    'grid-template-columns': 'grid-template-columns: 1fr 1fr 1fr;\ngrid-template-columns: 100px auto 1fr;\ngrid-template-columns: repeat(3, 1fr);\ngrid-template-columns: repeat(auto-fit, minmax(100px, 1fr));',
+    'grid-template-rows': 'grid-template-rows: 80px 80px;\ngrid-template-rows: auto 1fr;\ngrid-template-rows: repeat(2, 100px);',
+    'grid-column': 'grid-column: 1;\ngrid-column: span 2;\ngrid-column: 1 / 3;\ngrid-column: 1 / -1;',
+    'grid-column-start': 'grid-column-start: 1;\ngrid-column-start: span 2;',
+    'grid-column-end': 'grid-column-end: 3;\ngrid-column-end: -1;',
+    'grid-row': 'grid-row: 1;\ngrid-row: span 2;\ngrid-row: 1 / 3;',
+    'grid-row-start': 'grid-row-start: 1;\ngrid-row-start: span 2;',
+    'grid-row-end': 'grid-row-end: 3;\ngrid-row-end: -1;',
+    'grid-area': 'grid-area: header;\ngrid-area: 1 / 1 / 3 / 3;',
+    
+    // Positioning
+    'position': 'position: relative;\nposition: absolute;\nposition: fixed;\nposition: sticky;',
+    'top': 'top: 0;\ntop: 10px;\ntop: 50%;',
+    'right': 'right: 0;\nright: 10px;\nright: 20%;',
+    'bottom': 'bottom: 0;\nbottom: 10px;\nbottom: 50%;',
+    'left': 'left: 0;\nleft: 10px;\nleft: 20%;',
+    'z-index': 'z-index: 1;\nz-index: 10;\nz-index: -1;',
+    
+    // Transforms
+    'transform': 'transform: rotate(45deg);\ntransform: scale(1.5);\ntransform: translateX(20px);\ntransform: rotate(45deg) scale(1.2);',
+    'transform-origin': 'transform-origin: center;\ntransform-origin: top left;\ntransform-origin: 50% 50%;',
+    
+    // Sizing
+    'width': 'width: 100px;\nwidth: 50%;\nwidth: auto;',
+    'height': 'height: 100px;\nheight: 50%;\nheight: auto;',
+    'min-width': 'min-width: 100px;\nmin-width: 50%;',
+    'max-width': 'max-width: 500px;\nmax-width: 100%;',
+    'min-height': 'min-height: 100px;',
+    'max-height': 'max-height: 500px;',
+    
+    // Spacing
+    'margin': 'margin: 10px;\nmargin: 10px 20px;\nmargin: auto;',
+    'padding': 'padding: 10px;\npadding: 10px 20px;',
+};
+
+// ============================================
 // LEVEL DEFINITIONS
 // ============================================
 
@@ -909,10 +966,12 @@ function renderLevel(levelIndex) {
     elements.levelTitle.textContent = level.title;
     elements.levelDescription.textContent = level.description;
     
-    // Update allowed properties
+    // Update allowed properties with hover tooltips
     let propsHTML = '<span class="allowed-label">Allowed:</span>';
     level.allowedProperties.forEach(prop => {
-        propsHTML += `<code>${prop}</code>`;
+        const usage = CSS_PROPERTY_USAGE[prop] || `${prop}: value;`;
+        const escapedUsage = usage.replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
+        propsHTML += `<code class="property-code" data-usage="${escapedUsage}"><span class="prop-name">${prop}</span><span class="property-tooltip"><span class="tooltip-title">Usage:</span><pre>${usage}</pre></span></code>`;
     });
     elements.allowedProperties.innerHTML = propsHTML;
     
